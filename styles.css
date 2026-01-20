@@ -1,0 +1,667 @@
+/* ========== Reset / base ========== */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  font-family: "Forum", serif;
+}
+
+/* ========== Hero Section (.page1) ========== */
+.page1{
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+/* Background image wrapper */
+.image1{
+  position: absolute;
+  inset: 0; /* top:0 right:0 bottom:0 left:0 */
+  z-index: 0;
+}
+
+/* Background image */
+.image1 img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Dark overlay like the reference */
+.page1::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.1);
+  z-index: 1;
+}
+
+/* Text group */
+.texts{
+  position: relative;
+  z-index: 2;
+  color: #f4f0ea;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0 1rem;
+  top: 70%;
+}
+
+/* Small title */
+.texts h3{
+  font-size: 1.1rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  opacity: 0.95;
+}
+
+/* Big headline */
+.texts h1{
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/* Button area */
+.shopnow{
+  position: relative;
+  z-index: 2;
+  margin-top: 1.8rem;
+}
+
+.shopnow ul{
+  list-style: none;
+}
+
+.shopnow a{
+  display: inline-block;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+
+  font-size: 0.95rem;
+  color: #f4f0ea;
+
+  padding: 0.95rem 2.3rem;
+  border: 1px solid rgba(244,240,234,0.7);
+  background: rgba(0,0,0,0.15);
+
+  transition: 0.25s ease;
+}
+
+.shopnow a:hover{
+  background: rgba(244,240,234,0.12);
+  border-color: rgba(244,240,234,0.9);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 480px){
+  .texts h3{
+    font-size: 0.95rem;
+    letter-spacing: 0.28em;
+  }
+
+  .shopnow a{
+    width: 80vw;
+    max-width: 320px;
+    text-align: center;
+    padding: 0.9rem 1.6rem;
+  }
+}
+
+@media (min-width: 1200px){
+  .texts{
+    gap: 1rem;
+  }
+}
+
+.page2{
+  width: 100%;
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 1fr;   /* mobile default */
+}
+
+/* image stays in its column */
+.image2{
+  width: 100%;
+  min-height: 320px; /* gives image height on mobile */
+}
+
+.image2 img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* text column */
+.texts2{
+  background: #e6d6cb;
+  padding: 9rem 8rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+
+  font-family: "Forum", serif;
+  color: #1f1f1f;
+}
+
+.texts2 h1{
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 400;
+}
+
+.texts2 h5{
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.75;
+}
+
+.texts2 p{
+  max-width: 440px;
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+/* ✅ This is the important part: side-by-side on bigger screens */
+@media (min-width: 900px){
+  .page2{
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .image2{
+    min-height: 100vh; /* image fills left side vertically */
+  }
+
+  .texts2 {
+    text-align: center;
+  }
+}
+
+
+/* ========== Page 3 (Quote section) ========== */
+/* Page 3 */
+.page3{
+  width: 100%;
+  min-height: 70vh;
+  background: #5b2f1e;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding: 4rem 1.5rem;
+}
+
+/* important reset so page1 styles can't break it */
+.texts3{
+  position: static;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+
+  font-family: "Forum", serif;
+  color: #d9a08b;
+}
+
+.texts3 h1{
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.texts3 p{
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 235, 226, 0.75);
+
+  position: relative;
+  padding-bottom: 1.2rem;
+}
+
+.texts3 p::after{
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 1px;
+  background: rgba(255, 235, 226, 0.55);
+}
+
+/* ========== Page 4 (Our Products) ========== */
+.page4{
+  width: 100%;
+  min-height: 100vh;
+  background: #e6d6cb;
+  padding: 4rem 1.5rem;
+
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: 1fr; /* mobile */
+  align-items: center;
+}
+
+/* Left text block */
+.texts4{
+  max-width: 420px;
+  font-family: "Forum", serif;
+  color: #1f1f1f;
+}
+
+.texts4 h1{
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+
+.texts4 h4{
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-bottom: 1.6rem;
+}
+
+.texts4 p{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+/* Products grid */
+.products4{
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr; /* mobile */
+  align-items: end;
+}
+
+/* One product card */
+.product{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.product img{
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+}
+
+/* Name under image */
+.pname{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(0,0,0,0.75);
+}
+
+/* Button */
+.pbtn{
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.7rem;
+
+  color: #f4f0ea;
+  background: #5b2f1e;
+  padding: 0.75rem 1.6rem;
+  border-radius: 999px;
+
+  /* hover animation */
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover animation (smooth + premium) */
+.pbtn:hover{
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 18px rgba(0,0,0,0.18);
+}
+
+/* Click feedback */
+.pbtn:active{
+  transform: translateY(0px) scale(0.99);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.14);
+}
+
+/* Accessibility: keyboard focus */
+.pbtn:focus-visible{
+  outline: 2px solid rgba(91,47,30,0.55);
+  outline-offset: 4px;
+}
+
+/* ========== Tablet/Laptop layout ========== */
+@media (min-width: 900px){
+  .page4{
+    padding: 5rem 3rem;
+    grid-template-columns: 0.9fr 1.4fr; /* text left, products right */
+    gap: 3rem;
+  }
+
+  .products4{
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .product img{
+    max-width: 190px;
+  }
+}
+
+/* ========== Large screens ========== */
+@media (min-width: 1280px){
+  .page4{
+    padding: 6rem;
+  }
+
+  .product img{
+    max-width: 210px;
+  }
+}
+
+/* ========== Page 5 (Foundation section) ========== */
+.page5{
+  width: 100%;
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 1fr; /* mobile first */
+}
+
+/* image side */
+.imag5{
+  width: 100%;
+  min-height: 320px; /* gives height on mobile */
+}
+
+.imag5 img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* text side */
+.text5{
+  background: #5b2f1e; /* deep brown */
+  padding: 4rem 2rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.2rem;
+
+  font-family: "Forum", serif;
+  color: #d9a08b; /* warm heading tone */
+}
+
+/* title */
+.text5 h1{
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+}
+
+/* subtitle */
+.text5 h4{
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: rgba(255, 235, 226, 0.75);
+}
+
+/* paragraph */
+.text5 p{
+  margin: 0;
+  max-width: 520px;
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(255, 235, 226, 0.75);
+}
+
+/* ========== Desktop split ========== */
+@media (min-width: 900px){
+  .page5{
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+
+  .imag5{
+    min-height: 100vh; /* image fills left panel */
+  }
+
+  .text5{
+    padding: 5rem 4rem;
+  }
+}
+
+/* ========== Large screens ========== */
+@media (min-width: 1280px){
+  .text5{
+    padding: 6rem 5rem;
+  }
+}
+/* ========== Page 6 (Let's Connect) ========== */
+.page6{
+  width: 100%;
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 1fr ; /* mobile first */
+}
+
+/* left text panel */
+.texts6{
+  background: #e6d6cb;
+  padding: 4rem 2rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+
+  /* place text like the reference (not fully centered, a bit inset) */
+  align-items: flex-start;
+  text-align: left;
+
+  max-width: 100%;
+}
+
+.texts6 p:first-child{
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin: 0;
+}
+
+.texts6 h1{
+  font-family: "Forum", serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  margin: 0;
+  color: #1f1f1f;
+}
+
+.texts6 p:last-child{
+  margin: 0;
+  max-width: 420px;
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(0,0,0,0.75);
+}
+
+/* right image panel */
+.image6{
+  width: 100%;
+  min-height: 340px; /* height for mobile */
+  background: #e6d6cb;
+}
+
+.image6 img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* ========== Desktop split ========== */
+@media (min-width: 900px){
+  .page6{
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .texts6{
+    padding: 5rem 4rem;
+
+    /* mimic the reference: text sits more toward center-left */
+    justify-content: center;
+  }
+
+  .image6{
+    min-height: 100vh;
+  }
+}
+
+/* ========== Large screens ========== */
+@media (min-width: 1280px){
+  .texts6{
+    padding: 6rem 5rem;
+  }
+}
+
+
+/* ========== Page 7 (Get in Touch) ========== */
+.page7{
+  width: 100%;
+  min-height: 100vh;
+
+  display: grid;
+  grid-template-columns: 1fr; /* mobile first */
+}
+
+/* left image */
+.image7{
+  width: 100%;
+  min-height: 320px;
+}
+
+.image7 img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* right panel */
+.text7{
+  background: #e6d6cb;
+  padding: 4rem 2rem;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+
+  color: #1f1f1f;
+}
+
+/* big title */
+.text7 h1{
+  font-family: "Forum", serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  margin: 0 0 1.2rem 0;
+  color: #7a4a35; /* warm brown like screenshot */
+}
+
+/* section labels (Address, Email, Phone) */
+.text7 h4{
+  margin: 0.6rem 0 0.2rem 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: rgba(0,0,0,0.75);
+}
+
+/* values */
+.text7 p{
+  margin: 0;
+  max-width: 420px;
+
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: rgba(0,0,0,0.75);
+}
+
+/* ========== Desktop split ========== */
+@media (min-width: 900px){
+  .page7{
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .image7{
+    min-height: 100vh;
+  }
+
+  .text7{
+    padding: 5rem 4.5rem;
+  }
+}
+
+/* ========== Large screens ========== */
+@media (min-width: 1280px){
+  .text7{
+    padding: 6rem 5.5rem;
+  }
+}
